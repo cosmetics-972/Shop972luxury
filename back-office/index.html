@@ -36,7 +36,7 @@ button{border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:
 <div class="note"><b>Comment ça marche :</b> ajoute ta photo, le nom exact, le prix, la catégorie, coche les sites, puis <b>Enregistrer</b>. Ensuite touche <b>Publier en ligne</b> sur le produit : il part directement sur tes sites, sans passer par Muse. Tes photos restent les tiennes, sous ta responsabilité.</div>
 
 <section class="card"><h2>🔌 Publication autonome Supabase</h2>
-<p class="small">Une seule fois : colle l'adresse de ton projet Supabase et sa clé publique (anon / publishable). Jamais ton mot de passe, jamais la clé secrète service_role.</p>
+<p class="small">✅ Déjà branché pour toi, ma belle 💗 Tu n'as rien à coller : ajoute ton produit, enregistre, puis touche « Publier en ligne ».</p>
 <label>Adresse du projet Supabase</label><input id="sburl" placeholder="https://xxxx.supabase.co" autocomplete="off">
 <label>Clé publique (anon / publishable)</label><input id="sbkey" placeholder="eyJ… ou sb_publishable_…" autocomplete="off">
 <p class="err" id="sberr"></p>
@@ -133,7 +133,8 @@ async function exportData(){const p=products();if(!p.length)return alert("Ajoute
  const file=new File([JSON.stringify(payload(),null,2)],"produits-back-office-jr.json",{type:"application/json"});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:"Produits Back Office JR",text:txt,files:[file]});return}catch(e){}}
  downloadData();alert("Fichier téléchargé ✅ Envoie-le à Muse dans le chat avec tes photos.")}
-function sbCfg(){try{return JSON.parse(localStorage.getItem("bo_supabase")||"{}")}catch(e){return{}}}
+const DEFAULT_SB={url:"https://xkbejnlijnwselgkpsnkh.supabase.co",key:"sb_publishable_1kQMRUCLihH4eX8nIMavuA_FW-xiYDI"};
+function sbCfg(){try{const c=JSON.parse(localStorage.getItem("bo_supabase")||"{}");return c.url&&c.key?c:DEFAULT_SB}catch(e){return DEFAULT_SB}}
 function sbReady(){const c=sbCfg();return c.url&&c.key}
 function saveSb(){const url=$("sburl").value.trim().replace(/\/+$/,""),key=$("sbkey").value.trim();
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){$("sberr").textContent="Adresse invalide : elle doit ressembler à https://xxxx.supabase.co";return}
