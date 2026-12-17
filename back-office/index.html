@@ -133,8 +133,8 @@ async function exportData(){const p=products();if(!p.length)return alert("Ajoute
  const file=new File([JSON.stringify(payload(),null,2)],"produits-back-office-jr.json",{type:"application/json"});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:"Produits Back Office JR",text:txt,files:[file]});return}catch(e){}}
  downloadData();alert("Fichier téléchargé ✅ Envoie-le à Muse dans le chat avec tes photos.")}
-const DEFAULT_SB={url:"https://xkbejnlijnwselgkpsnkh.supabase.co",key:"sb_publishable_1kQMRUCLihH4eX8nIMavuA_FW-xiYDI"};
-function sbCfg(){try{const c=JSON.parse(localStorage.getItem("bo_supabase")||"{}");return c.url&&c.key?c:DEFAULT_SB}catch(e){return DEFAULT_SB}}
+const DEFAULT_SB={url:"https://xkbejnljnwselgkpsnkh.supabase.co",key:"sb_publishable_1kQMRUCLihH4eX8nIMavuA_FW-xiYDI"};
+function sbCfg(){try{const c=JSON.parse(localStorage.getItem("bo_supabase")||"{}");if(c.url&&c.url.includes("xkbejnlijn")){localStorage.setItem("bo_supabase",JSON.stringify(DEFAULT_SB));return DEFAULT_SB}return c.url&&c.key?c:DEFAULT_SB}catch(e){return DEFAULT_SB}}
 function sbReady(){const c=sbCfg();return c.url&&c.key}
 function saveSb(){const url=$("sburl").value.trim().replace(/\/+$/,""),key=$("sbkey").value.trim();
  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){$("sberr").textContent="Adresse invalide : elle doit ressembler à https://xxxx.supabase.co";return}
@@ -142,7 +142,7 @@ function saveSb(){const url=$("sburl").value.trim().replace(/\/+$/,""),key=$("sb
  localStorage.setItem("bo_supabase",JSON.stringify({url,key}));$("sberr").textContent="";
  $("sbstatus").textContent="Branchement enregistré ✅ Touche « Tester la connexion »."}
 async function sbFetch(path,opts){const c=sbCfg();
- return fetch(c.url+"/rest/v1/"+path,{...opts,headers:{apikey:c.key,Authorization:"Bearer "+c.key,"Content-Type":"application/json",...(opts&&opts.headers||{})}})}
+ return fetch(c.url+"/rest/v1/"+path,{...opts,headers:{apikey:c.key,"Content-Type":"application/json",...(opts&&opts.headers||{})}})}
 async function testSb(){if(!sbReady()){$("sbstatus").textContent="Enregistre d'abord l'adresse et la clé publique ci-dessus.";return}
  $("sbstatus").textContent="Test en cours…";
  try{const r=await sbFetch("produits_jr?select=id&limit=1",{method:"GET"});
