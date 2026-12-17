@@ -18,7 +18,7 @@ button{border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:
 .sites{display:grid;grid-template-columns:1fr 1fr;gap:8px}.site{display:flex;gap:8px;align-items:center;background:#331625;border:1px solid #6b3550;border-radius:12px;padding:11px;font-size:14px}
 .site input{width:22px;height:22px;flex:0 0 auto}.row{display:flex;gap:10px}.row>*{flex:1}
 .prod{display:flex;gap:12px;background:#22101b;border:1px solid #6b3550;border-radius:16px;padding:12px;margin:10px 0}
-.prod img{width:82px;height:82px;object-fit:cover;border-radius:12px;background:#fff}.prod b{font-size:17px}.price{color:#f6c453;font-weight:900;font-size:19px}
+.paylinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.paylinks a{background:#111;color:#e8c766;border:1px solid #c99700;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:800;text-decoration:none}.paylinks a.sumup{background:#e91e8c;color:#fff;border-color:#e91e8c}.prod img{width:82px;height:82px;object-fit:cover;border-radius:12px;background:#fff}.prod b{font-size:17px}.price{color:#f6c453;font-weight:900;font-size:19px}
 .small{font-size:13px;color:#e8bfd2}.actions{display:flex;gap:8px;margin-top:8px}.actions button{padding:9px 12px;font-size:14px}
 #lock{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at top,#5c1038,#12060d 65%);display:flex;align-items:center;justify-content:center;padding:20px}
 .lockbox{width:100%;max-width:420px;background:#22101b;border:2px solid #d4af37;border-radius:24px;padding:26px;text-align:center}
@@ -56,7 +56,7 @@ button{border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:
 <option>Soins & Peau</option><option>Bien-être</option><option>Packs & Duos</option><option>E-books</option>
 <option>Sacs & Cabas</option><option>Montres</option><option>Accessoires</option><option>Bracelets & Pierres</option>
 <option>Huiles spirituelles</option><option>Prise de poids</option><option>Aphrodisiaques</option><option>Autre</option></select>
-<label>Description courte</label><textarea id="desc" rows="3" placeholder="Ce que c'est, pour qui, comment l'utiliser…"></textarea>
+<p class="small">💳 Paiement automatique sous chaque produit publié : SumUp de la marque du site coché + Splitipay 2/3/4 fois. La cliente valide sur WhatsApp avant de payer.</p><label>Description courte</label><textarea id="desc" rows="3" placeholder="Ce que c'est, pour qui, comment l'utiliser…"></textarea>
 <label>Sur quels sites ? *</label>
 <div class="row" style="margin-bottom:10px"><button class="ghost" onclick="checkGroup('jr')">Tous les sites JR</button><button class="ghost" onclick="checkGroup('acc')">Accessoires</button><button class="ghost" onclick="checkGroup('all')">Tous</button></div>
 <div class="sites" id="sites"></div>
@@ -114,11 +114,12 @@ function saveProduct(){const name=$("name").value.trim(),price=$("price").value.
  editId=null;photoData="";["name","price","oldprice","desc"].forEach(i=>$(i).value="");
  document.querySelectorAll(".sitebox").forEach(c=>c.checked=false);$("preview").style.display="none";$("photo").value="";
  render();alert("Produit enregistré ✅ "+name);window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function payLinks(x){const map={"JR Signature":"QXPGKQU5","JR Cosmétiques Boutique":"QXPGKQU5","jrrcosmetics":"QXPGKQU5","jrcosmetics972":"QXPGKQU5","JR Mon Bien-Être":"QXPGKQU5","JR Beauty Glams":"QXPGKQU5","JR Beauty Bien-Être":"QXPGKQU5","JR Cheveux Afro":"QXPGKQU5","JR Astuces Maison":"QXPGKQU5","Body Gain Luxury":"QTV6Y08T","FJ Sacré":"QTV6Y08T","JR Shop 972 luxe":"QOJK1M5L","Bon plan accès 972":"QOJK1M5L","Bon plan prestige 972":"QOJK1M5L"};const codes=[...new Set(x.sites.map(s=>map[s]).filter(Boolean))];return `<div class="paylinks">${codes.map(c=>`<a class="sumup" target="_blank" rel="noopener" href="https://pay.sumup.com/r/s/${c}">💳 SumUp</a>`).join("")}<a target="_blank" rel="noopener" href="https://splitipay.com/app/pay/?ref=d2841bf5ba24">Splitipay 2×200 €</a><a target="_blank" rel="noopener" href="https://splitipay.com/app/pay/?ref=80f24fbe7a13">Splitipay 3×300 €</a><a target="_blank" rel="noopener" href="https://splitipay.com/app/pay/?ref=a4a054a82ba4">Splitipay 4×400 €</a></div>`}
 function render(){const q=($("search").value||"").toLowerCase();const p=products();$("count").textContent=p.length;
  $("list").innerHTML=p.filter(x=>x.name.toLowerCase().includes(q)).map(x=>`<div class="prod"><img src="${x.photo}">
  <div style="flex:1"><b>${x.name.replace(/</g,"&lt;")}</b><div class="price">${x.price} € ${x.oldprice?`<s style="color:#aaa;font-size:14px">${x.oldprice} €</s>`:""}</div>
  <div class="small">${x.cat}<br>${x.sites.join(" • ")}</div>
- <div class="actions"><button class="pink" style="width:auto" onclick="publishP(${x.id})">🚀 Publier en ligne</button><button class="ghost" onclick="editP(${x.id})">✏️ Modifier</button>
+ ${payLinks(x)}<div class="actions"><button class="pink" style="width:auto" onclick="publishP(${x.id})">🚀 Publier en ligne</button><button class="ghost" onclick="editP(${x.id})">✏️ Modifier</button>
  <button class="ghost" onclick="delP(${x.id})">🗑️ Supprimer</button></div></div></div>`).join("")||'<p class="small">Aucun produit pour le moment. Ajoute ta première photo ci-dessus 📸</p>'}
 function delP(id){if(!confirm("Supprimer ce produit ?"))return;store(products().filter(x=>x.id!==id));render()}
 function editP(id){const x=products().find(p=>p.id===id);if(!x)return;editId=id;photoData=x.photo;
