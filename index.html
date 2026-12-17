@@ -58,6 +58,7 @@
 #jr-catbar button.jr-on{background:#d4af37;color:#171208;border-color:#d4af37}
 #jr-catbar .jr-n{opacity:.75;font-weight:400;font-size:13px}
 </style>
+<nav id="jr-catbar" aria-label="Catégories"><button type="button" data-jr-filter="tout">Tout <span class="jr-n">(17)</span></button><button type="button" data-jr-filter="sacs">Sacs &amp; Cabas <span class="jr-n">(9)</span></button><button type="button" data-jr-filter="montres">Montres <span class="jr-n">(6)</span></button><button type="button" data-jr-filter="sacoche">Sacoche &amp; Accessoires <span class="jr-n">(1)</span></button><button type="button" data-jr-filter="ensembles">Ensembles <span class="jr-n">(1)</span></button><button type="button" data-jr-filter="precommande">Précommande <span class="jr-n">(17)</span></button></nav>
 <script>
 (function(){
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
@@ -79,7 +80,7 @@ cards.forEach(function(c){
   counts.tout++;counts[cat]++;if(c.getAttribute("data-jr-pre"))counts.precommande++;
 });
 var labels=[["tout","Tout"],["sacs","Sacs & Cabas"],["montres","Montres"],["sacoche","Sacoche & Accessoires"],["ensembles","Ensembles"],["precommande","Précommande"]];
-var bar=document.createElement("nav");bar.id="jr-catbar";bar.setAttribute("aria-label","Catégories");
+var bar=document.getElementById("jr-catbar");bar.innerHTML="";
 labels.forEach(function(pair){
   var key=pair[0];if(key!=="tout"&&!counts[key])return;
   var b=document.createElement("button");b.type="button";b.setAttribute("data-jr-filter",key);
