@@ -143,10 +143,12 @@ function saveSb(){const url=$("sburl").value.trim().replace(/\/+$/,""),key=$("sb
  $("sbstatus").textContent="Branchement enregistré ✅ Touche « Tester la connexion »."}
 async function sbFetch(path,opts){const c=sbCfg();
  return fetch(c.url+"/rest/v1/"+path,{...opts,headers:{apikey:c.key,"Content-Type":"application/json",...(opts&&opts.headers||{})}})}
+async function sbErr(r){let d="";try{const j=await r.json();d=(j.code?j.code+" ":"")+(j.message||j.hint||"")}catch(e){}
+ return r.status===401||/42501|permission denied/i.test(d)?"Supabase répond 401 : il manque les droits GRANT. Relance le SQL de correction dans Supabase > SQL Editor > Run, puis reteste ici. ("+d+")":"Supabase répond "+r.status+" : "+d}
 async function testSb(){if(!sbReady()){$("sbstatus").textContent="Enregistre d'abord l'adresse et la clé publique ci-dessus.";return}
  $("sbstatus").textContent="Test en cours…";
  try{const r=await sbFetch("produits_jr?select=id&limit=1",{method:"GET"});
-  $("sbstatus").textContent=r.ok?"Connexion OK ✅ Tu peux publier tes produits en ligne.":"Supabase répond "+r.status+" : vérifie que le SQL a été lancé (table produits_jr) et que la clé est la clé publique."}
+  $("sbstatus").textContent=r.ok?"Connexion OK ✅ Tu peux publier tes produits en ligne.":await sbErr(r)}
  catch(e){$("sbstatus").textContent="Connexion impossible : vérifie l'adresse du projet et ton internet."}}
 async function publishP(id){const x=products().find(p=>p.id===id);if(!x)return;
  if(!sbReady()){alert("Branchement Supabase pas encore fait : remplis la section 🔌 en haut, puis réessaie.");window.scrollTo({top:0,behavior:"smooth"});return}
@@ -154,7 +156,7 @@ async function publishP(id){const x=products().find(p=>p.id===id);if(!x)return;
  try{const r=await sbFetch("produits_jr",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},
    body:JSON.stringify({id:x.id,name:x.name,price:x.price,oldprice:x.oldprice||"",cat:x.cat,descr:x.desc||"",sites:x.sites,photo:x.photo})});
   if(r.ok)alert("Publié en ligne ✅ "+x.name+"\nRecharge le site coché pour le voir.");
-  else alert("Publication refusée ("+r.status+"). Vérifie le SQL Supabase et la clé publique, puis réessaie.")}
+  else alert("Publication refusée. "+await sbErr(r))}
  catch(e){alert("Publication impossible : vérifie ton internet puis réessaie.")}}
 (function(){const c=sbCfg();if(c.url)$("sburl").value=c.url;if(c.key)$("sbkey").value=c.key;
  if(sbReady())$("sbstatus").textContent="Branchement déjà enregistré ✅"})()
