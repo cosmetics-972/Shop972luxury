@@ -50,4 +50,57 @@
 <p>Couleur : <b>Transparent irisé</b></p><p>Couleurs disponibles : Blanc, Noir &amp; or, Rouge, Bleu, Noir multicolore, Transparent irisé</p>
 <p>Montre sport robuste, sans logo de marque. Précommande, délai 2 à 3 semaines. Livraison Martinique, DOM et France.</p><p><a href="https://wa.me/33651709444?text=Bonjour%20Shop972luxury%2C%20je%20veux%20commander%20la%20Montre%20Sport%20Robuste%20%E2%80%94%20Transparent%20Iris%C3%A9%20%28Luxe%29%20%C3%A0%2080%20%E2%82%AC.%20Merci%20%E2%9C%A8" target="_blank" rel="noopener" style="display:inline-block;background:#25d366;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:bold">🛒 Commander sur WhatsApp</a></p><p>+33 6 51 70 94 44</p></article></div></section><section class="box"><h2>💳 COMMENT PAYER ?</h2><p>Valide d'abord ton total sur WhatsApp <b>+33 6 51 70 94 44</b> : le lien de paiement au montant exact t'est envoyé sur WhatsApp après validation.</p><p>Paiement en plusieurs fois (montants fixes, lien au montant exact sur WhatsApp) :</p><p><a class="pay" href="https://splitipay.com/app/pay/?ref=d2841bf5ba24" target="_blank" rel="noopener">Splitipay 2 fois — 200 €</a><a class="pay" href="https://splitipay.com/app/pay/?ref=80f24fbe7a13" target="_blank" rel="noopener">Splitipay 3 fois — 300 €</a><a class="pay" href="https://splitipay.com/app/pay/?ref=a4a054a82ba4" target="_blank" rel="noopener">Splitipay 4 fois — 400 €</a></p></section>
 <section class="box"><h2>🚚 FRAIS D'ENVOI & LIVRAISON</h2><p>Guadeloupe / Guyane : 0-0,5 kg 10,90 € · 0,5-2 kg 14,90 € · 2-5 kg 17,90 € · 5 kg et plus 27,90 €</p><p>France Colissimo : 0-1 kg 16,90 € · 1 kg et plus 19,90 €</p><p>Livraison locale 97200 / 97232 : 12 € sous 48h · Retrait après confirmation WhatsApp</p><p>Précommande sacs et accessoires : délai 2 à 3 semaines.</p></section>
-</main><footer>Shop972luxury — noir et or ✨<br>WhatsApp +33 6 51 70 94 44</footer></body></html>
+</main><footer>Shop972luxury — noir et or ✨<br>WhatsApp +33 6 51 70 94 44</footer><!-- JR-CATEGORIES-V1 -->
+<style>
+#jr-catbar{position:sticky;top:0;z-index:9999;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 12px;background:#0d0a06;border-bottom:2px solid #d4af37}
+#jr-catbar::-webkit-scrollbar{display:none}
+#jr-catbar button{flex:0 0 auto;cursor:pointer;font:inherit;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;border:1.5px solid #d4af37;background:transparent;color:#f5e6c8;white-space:nowrap}
+#jr-catbar button.jr-on{background:#d4af37;color:#171208;border-color:#d4af37}
+#jr-catbar .jr-n{opacity:.75;font-weight:400;font-size:13px}
+</style>
+<script>
+(function(){
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+var cards=[].slice.call(document.querySelectorAll(".jr-card,.card,.watch-card,.preorder-card"));
+var seen={},counts={tout:0,sacs:0,montres:0,sacoche:0,ensembles:0,precommande:0};
+cards.forEach(function(c){
+  var h=c.querySelector("h1,h2,h3,h4");
+  var title=norm(h?h.textContent:"").replace(/\s+/g," ").trim();
+  if(title&&seen[title]){c.setAttribute("data-jr-dup","1");c.style.display="none";return;}
+  if(title)seen[title]=1;
+  var t=norm(c.textContent),cat;
+  if(/ensemble|3 pieces/.test(t))cat="ensembles";
+  else if(/sacoche|pochette|bandouliere|lunettes|portefeuille|bracelet|collier|boucles|ceinture/.test(t))cat="sacoche";
+  else if(/montre/.test(t))cat="montres";
+  else if(/cabas|\bsacs?\b/.test(t))cat="sacs";
+  else cat="sacoche";
+  c.setAttribute("data-jr-cat",cat);
+  if(/precommande/.test(t))c.setAttribute("data-jr-pre","1");
+  counts.tout++;counts[cat]++;if(c.getAttribute("data-jr-pre"))counts.precommande++;
+});
+var labels=[["tout","Tout"],["sacs","Sacs & Cabas"],["montres","Montres"],["sacoche","Sacoche & Accessoires"],["ensembles","Ensembles"],["precommande","Précommande"]];
+var bar=document.createElement("nav");bar.id="jr-catbar";bar.setAttribute("aria-label","Catégories");
+labels.forEach(function(pair){
+  var key=pair[0];if(key!=="tout"&&!counts[key])return;
+  var b=document.createElement("button");b.type="button";b.setAttribute("data-jr-filter",key);
+  b.innerHTML=pair[1]+' <span class="jr-n">('+counts[key]+")</span>";
+  if(key==="tout"){b.className="jr-on";b.setAttribute("aria-pressed","true");}
+  b.addEventListener("click",function(){
+    bar.querySelectorAll("button").forEach(function(x){x.classList.remove("jr-on");x.setAttribute("aria-pressed","false");});
+    b.classList.add("jr-on");b.setAttribute("aria-pressed","true");
+    var first=null;
+    cards.forEach(function(c){
+      if(c.getAttribute("data-jr-dup")){c.style.display="none";return;}
+      var show=key==="tout"||c.getAttribute("data-jr-cat")===key||(key==="precommande"&&c.getAttribute("data-jr-pre")==="1");
+      c.style.display=show?"":"none";
+      if(show&&!first)first=c;
+    });
+    if(first&&key!=="tout"){var y=first.getBoundingClientRect().top+window.pageYOffset-72;window.scrollTo({top:y,behavior:"smooth"});}
+  });
+  bar.appendChild(b);
+});
+document.body.insertBefore(bar,document.body.firstChild);
+})();
+</script>
+<!-- /JR-CATEGORIES-V1 -->
+</body></html>
